@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Turismo GeoRedis</title>
+
+  <style>
+    body {
+      background-image: url('https://concepcionentrerios.tur.ar/images/headers/img05.png');
+      background-size: cover;
+      background-attachment: fixed;
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      text-transform: uppercase;
+    }
+
+    .container {
+      background-color: rgba(173, 216, 230, 0.7);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      width: 70%;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>TURISMO GEOREDIS</h1>
+
+<!-- AGREGAR -->
+<div class="container">
+  <h2>AGREGAR LUGAR</h2>
+
+  <select id="grupo">
+    <option value="cervecerias">Cervecerías</option>
+    <option value="universidades">Universidades</option>
+    <option value="farmacias">Farmacias</option>
+    <option value="emergencias">Emergencias</option>
+    <option value="supermercados">Supermercados</option>
+  </select>
+
+  <input id="nombre" placeholder="Nombre">
+  <input id="lat" placeholder="Latitud">
+  <input id="lon" placeholder="Longitud">
+
+  <button onclick="agregar()">AGREGAR</button>
+</div>
+
+<!-- BUSCAR -->
+<div class="container">
+  <h2>BUSCAR CERCANOS (5KM)</h2>
+
+  <select id="grupo2">
+    <option value="cervecerias">Cervecerías</option>
+    <option value="universidades">Universidades</option>
+    <option value="farmacias">Farmacias</option>
+    <option value="emergencias">Emergencias</option>
+    <option value="supermercados">Supermercados</option>
+  </select>
+
+  <input id="lat2" placeholder="Latitud">
+  <input id="lon2" placeholder="Longitud">
+
+  <button onclick="buscar()">BUSCAR</button>
+
+  <ul id="lista"></ul>
+</div>
+
+<!-- DISTANCIA -->
+<div class="container">
+  <h2>CALCULAR DISTANCIA</h2>
+
+  <input id="lugar1" placeholder="Origen">
+  <input id="lugar2" placeholder="Destino">
+
+  <button onclick="calcularDistancia()">CALCULAR</button>
+
+  <p id="resultadoDistancia"></p>
+</div>
+
+<script>
+const API = "http://localhost:5000";
+
+// AGREGAR
+function agregar() {
+  fetch(API + "/agregar", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      grupo: document.getElementById("grupo").value,
+      nombre: document.getElementById("nombre").value,
+      lat: document.getElementById("lat").value,
+      lon: document.getElementById("lon").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => alert(data.mensaje || data.error))
+  .catch(() => alert("ERROR AL AGREGAR"));
+}
+
+// BUSCAR
+function buscar() {
+  const grupo = document.getElementById("grupo2").value;
+  const lat = document.getElementById("lat2").value;
+  const lon = document.getElementById("lon2").value;
+
+  fetch(`${API}/cercanos?grupo=${grupo}&lat=${lat}&lon=${lon}`)
+  .then(res => res.json())
+  .then(data => {
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      lista.innerHTML = "<li>NO HAY RESULTADOS</li>";
+      return;
+    }
+
+    data.forEach(l => {
+      const li = document.createElement("li");
+      li.textContent = l.nombre + " - " + l.distancia_km + " KM";
+      lista.appendChild(li);
+    });
+  })
+  .catch(() => {
+    document.getElementById("lista").innerHTML = "<li>ERROR</li>";
+  });
+}
+
+
+// DISTANCIA
+function calcularDistancia() {
+  const lugar1 = document.getElementById("lugar1").value;
+  const lugar2 = document.getElementById("lugar2").value;
+
+  fetch(`${API}/distancia?lugar1=${lugar1}&lugar2=${lugar2}`)
+  .then(res => res.json())
+  .then(data => {
+    if (data.error) {
+      document.getElementById("resultadoDistancia").textContent = data.error;
+    } else {
+      document.getElementById("resultadoDistancia").textContent =
+        "DISTANCIA: " + data.distancia_km + " KM";
+    }
+  })
+  .catch(() => {
+    document.getElementById("resultadoDistancia").textContent = "ERROR";
+  });
+}
+</script>
+
+</body>
+</html>
