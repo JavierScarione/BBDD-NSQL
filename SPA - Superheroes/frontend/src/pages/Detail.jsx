@@ -1,5 +1,9 @@
+import React from "react";
+
 import { useEffect, useState } from "react";
+
 import { useParams } from "react-router-dom";
+
 import api from "../services/api";
 
 function Detail() {
@@ -13,18 +17,23 @@ function Detail() {
   }, []);
 
   const getHero = async () => {
+
     try {
 
-      const res = await api.get(`/heroes/${id}`);
+      const res = await api.get(
+        `/heroes/${id}`
+      );
 
       setHero(res.data);
 
     } catch (error) {
+
       console.log(error);
     }
   };
 
   if (!hero) {
+
     return <h2>Cargando...</h2>;
   }
 
@@ -52,12 +61,14 @@ function Detail() {
 
         {
           hero.images.map((img, index) => (
+
             <img
               key={index}
               src={img}
               alt={hero.name}
               className="carousel-image"
             />
+
           ))
         }
 
@@ -66,21 +77,30 @@ function Detail() {
       <div className="hero-info">
 
         <p>
-          <strong>Año:</strong> {hero.year}
+          <strong>Año:</strong>
+          {" "}
+          {hero.year}
         </p>
 
         <p>
-          <strong>Casa:</strong> {hero.house}
+          <strong>Casa:</strong>
+          {" "}
+          {hero.house}
         </p>
 
         <p>
-          <strong>Biografía:</strong> {hero.bio}
+          <strong>Biografía:</strong>
+          {" "}
+          {hero.bio}
         </p>
 
         {
           hero.equipment &&
+
           <p>
-            <strong>Equipamiento:</strong> {hero.equipment}
+            <strong>Equipamiento:</strong>
+            {" "}
+            {hero.equipment}
           </p>
         }
 
