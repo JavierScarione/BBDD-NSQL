@@ -130,7 +130,7 @@ const heroes = [
     bio: "Hechicero místico portador del casco de Nabu.",
     equipment: "Casco de Nabu",
     images: [
-      "/avatars/dfate.png"
+      "/avatars/drfate.png"
     ]
   },
 
@@ -195,14 +195,14 @@ const heroes = [
   },
 
   {
-    name: "Mr. Fantastic",
+    name: "Mr. Fantastico",
     realName: "Reed Richards",
     year: 1961,
     house: "Marvel",
     bio: "Científico brillante capaz de estirar su cuerpo.",
     equipment: "Intelecto científico",
     images: [
-      "/avatars/mfantastico.png"
+      "/avatars/mrfantastico.png"
     ]
   },
 

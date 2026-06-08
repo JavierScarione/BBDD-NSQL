@@ -1,10 +1,15 @@
+import React from "react";
+
 import { useEffect, useState } from "react";
+
 import api from "../services/api";
+
 import HeroCard from "../components/HeroCard";
 
 function Home() {
 
   const [heroes, setHeroes] = useState([]);
+
   const [filter, setFilter] = useState("");
 
   useEffect(() => {
@@ -12,12 +17,23 @@ function Home() {
   }, []);
 
   const getHeroes = async () => {
-    const res = await api.get("/heroes");
-    setHeroes(res.data);
+
+    try {
+
+      const res = await api.get("/heroes");
+
+      setHeroes(res.data);
+
+    } catch (error) {
+
+      console.log(error);
+    }
   };
 
   const filteredHeroes = heroes.filter(hero =>
-    hero.name.toLowerCase().includes(filter.toLowerCase())
+    hero.name.toLowerCase().includes(
+      filter.toLowerCase()
+    )
   );
 
   return (
@@ -27,13 +43,24 @@ function Home() {
         type="text"
         placeholder="Buscar héroe..."
         value={filter}
-        onChange={(e) => setFilter(e.target.value)}
+        onChange={(e) =>
+          setFilter(e.target.value)
+        }
       />
 
       <div className="grid">
-        {filteredHeroes.map(hero => (
-          <HeroCard key={hero._id} hero={hero} />
-        ))}
+
+        {
+          filteredHeroes.map(hero => (
+
+            <HeroCard
+              key={hero._id}
+              hero={hero}
+            />
+
+          ))
+        }
+
       </div>
 
     </div>

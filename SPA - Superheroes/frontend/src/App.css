@@ -1,4 +1,6 @@
 body {
+  margin: 0;
+  padding: 0;
   font-family: Arial;
   background: #111;
   color: white;
@@ -8,11 +10,21 @@ nav {
   display: flex;
   gap: 20px;
   padding: 20px;
+  background: #222;
 }
 
 a {
-  color: cyan;
+  color: rgb(213, 53, 53);
   text-decoration: none;
+  font-size: 25px;
+}
+
+input {
+  padding: 10px;
+  margin: 20px;
+  width: 300px;
+  border-radius: 8px;
+  border: none;
 }
 
 .grid {
@@ -38,4 +50,36 @@ a {
   display: flex;
   gap: 20px;
   overflow-x: auto;
+}
+
+.detail-container {
+  padding: 30px;
+}
+
+.house-logo {
+  width: 120px;
+  margin-bottom: 20px;
+}
+
+.carousel-image {
+  width: 300px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.hero-info {
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.marvel-logo {
+  width: 50px;
+  height: auto;
+}
+
+.dc-logo {
+  width: 70px;
+  height: auto;
 }
