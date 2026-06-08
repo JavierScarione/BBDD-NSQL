@@ -1,0 +1,45 @@
+services:
+
+  mongo:
+    image: mongo
+    container_name: mongo-airports
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis-geo:
+    image: redis
+    container_name: redis-geo
+    ports:
+      - "6379:6379"
+
+  redis-pop:
+    image: redis
+    container_name: redis-pop
+    ports:
+      - "6380:6379"
+
+  backend:
+    build: ./backend
+    container_name: backend-airports
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+      - redis-geo
+      - redis-pop
+    volumes:
+      - ./backend:/app
+      - ./data:/app/data
+
+  frontend:
+    build: ./frontend
+    container_name: frontend-airports
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
