@@ -1,5 +1,8 @@
 # **TRABAJO PRÁCTICO 6: AEROPUERTOS**
 
+## **Ejecución**
+- *docker compose up --build*
+
 ## **Pruebas**
 
 ### Lista de aeropuertos
@@ -7,7 +10,7 @@
 
 ### Buscar aeropuerto en particular
 - *http://localhost:3000/airports/SACDU*
-* *http://localhost:3000/airports/GKA*
+- *http://localhost:3000/airports/GKA*
 
 ### Ver ranking de popularidad
 - *http://localhost:3000/airports/popular/top*
